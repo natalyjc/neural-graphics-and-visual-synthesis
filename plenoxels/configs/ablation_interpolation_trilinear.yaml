@@ -1,0 +1,42 @@
+dataset:
+  name: tiny_nerf
+  path: data/tiny_nerf_data.npz
+  url: https://cseweb.ucsd.edu/~viscomp/projects/LF/papers/ECCV20/nerf/tiny_nerf_data.npz
+  max_views: 20
+  holdout_views: 1
+  downsample: 2
+
+scene:
+  bounds_min: [-1.0, -1.0, -1.0]
+  bounds_max: [1.0, 1.0, 1.0]
+
+sampling:
+  samples_per_ray: 64
+  jitter: true
+
+grid:
+  resolution: 32
+  sh_degree: 2
+  initial_raw_density: -4.0
+  interpolation_mode: trilinear
+
+training:
+  steps: 500
+  batch_size: 256
+  learning_rate: 0.01
+  optimizer: rmsprop
+  coarse_to_fine:
+    enabled: false
+  tv_density_weight: 0.00001
+  tv_sh_weight: 0.000001
+  background: [1.0, 1.0, 1.0]
+  active_sigma_threshold: 0.1
+  eval_every: 10
+  output_dir: outputs/ablation_interpolation_trilinear
+  device: auto
+  seed: 0
+
+study:
+  comparison: interpolation
+  matched_config: configs/ablation_interpolation_nearest.yaml
+  note: Same 32^3 grid, RMSProp schedule, samples, rays, TV, and seed as nearest.

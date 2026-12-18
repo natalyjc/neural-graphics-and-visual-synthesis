@@ -1,0 +1,5 @@
+plenoxels/data/tiny_nerf_data.npz
+plenoxels/outputs
+plenoxels/plenoxels_tiny.egg-info
+*.pyc
+__pycache__/
